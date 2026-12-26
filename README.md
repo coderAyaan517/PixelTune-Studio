@@ -47,7 +47,7 @@ A lightweight browser-based image editor built with HTML, CSS, and JavaScript. I
 ├── index.html
 ├── style.css
 ├── theme.css
-├── editor.js
+├── script.js
 └── README.md
 ```
 
