@@ -12,22 +12,37 @@
 
 <body>
     <main>
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <i class="ri-sparkling-2-fill"></i>
+                </div>
+                <div>
+                    <p class="brand-name">PixelTune</p>
+                    <p class="brand-subtitle">Studio</p>
+                </div>
+            </div>
+            <span class="status-pill"><span></span> Editor ready</span>
+        </header>
+
         <section>
             <div class="left">
                 <div class="top">
                     <label for="imageInput" class="btn">
+                        <i class="ri-upload-2-line"></i>
                         Choose Image
                         <input type="file" id="imageInput" accept="image/*" hidden>
                     </label>
 
-                    <button id="resetBtn" class="btn">Reset</button>
-                    <button id="downloadBtn" class="btn">Download</button>
+                    <button id="resetBtn" class="btn"><i class="ri-reset-left-line"></i>Reset</button>
+                    <button id="downloadBtn" class="btn"><i class="ri-download-2-line"></i>Download</button>
                 </div>
 
                 <div class="bottom">
                     <div class="placeholder">
                         <i class="ri-image-line"></i>
-                        <p>No image chosen</p>
+                        <p>Drop in an image to start editing</p>
+                        <span>PNG, JPG or WEBP</span>
                     </div>
 
                     <canvas id="imageCanvas"></canvas>
@@ -44,7 +59,7 @@
         </section>
     </main>
 
-    <script src="editor.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>

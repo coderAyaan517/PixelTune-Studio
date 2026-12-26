@@ -63,8 +63,20 @@ function createFilter(name, value, min, max, unit) {
     const filter = document.createElement("div");
     filter.classList.add("filter");
 
+    const label = document.createElement("div");
+    label.style.display = "flex";
+    label.style.justifyContent = "space-between";
+    label.style.alignItems = "center";
+
     const p = document.createElement("p");
-    p.textContent = name;
+    p.textContent = name.replace(/([A-Z])/g, " $1").trim();
+
+    const output = document.createElement("span");
+    output.className = "filter-value";
+    output.textContent = `${value}${unit}`;
+    output.style.cssText = "color: var(--text-tertiary-color); font-size: 0.72rem;";
+
+    label.append(p, output);
 
     const input = document.createElement("input");
     input.type = "range";
@@ -73,14 +85,26 @@ function createFilter(name, value, min, max, unit) {
     input.min = min;
     input.max = max;
 
-    filter.append(p, input);
+    filter.append(label, input);
 
     input.addEventListener("input", () => {
         filters[name].value = input.value;
+        output.textContent = `${input.value}${unit}`;
+        updateRangeFill(input);
         applyFilters();
     });
 
+    requestAnimationFrame(() => updateRangeFill(input));
+
     return filter;
+}
+
+function updateRangeFill(input) {
+    const min = Number(input.min);
+    const max = Number(input.max);
+    const value = Number(input.value);
+    const percent = ((value - min) / (max - min)) * 100;
+    input.style.background = `linear-gradient(90deg, #8b7cf6 ${percent}%, #303442 ${percent}%)`;
 }
 
 function appendFilters() {
@@ -92,7 +116,9 @@ function appendFilters() {
 }
 
 function applyFilters() {
-    canvasCtx.clearRect(image, 0, 0, imageCanvas.width, imageCanvas.height);
+    if (!image) return;
+
+    canvasCtx.clearRect(0, 0, imageCanvas.width, imageCanvas.height);
 
     canvasCtx.filter = `
     brightness(${filters.brightness.value}${filters.brightness.unit})
@@ -146,6 +172,8 @@ resetBtn.addEventListener("click", () => {
 });
 
 downloadBtn.addEventListener("click", () => {
+    if (!file || !image) return;
+
     const link = document.createElement("a");
     link.download = `edited-${file.name}`;
     link.href = imageCanvas.toDataURL();

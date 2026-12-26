@@ -1,16 +1,16 @@
 :root {
     /* Background colors */
-    --bg-primary-color: #111111;
-    --bg-secondary-color: #222222;
-    --bg-active-color: #e9e9e9;
-    --bg-danger-color: #c83232;
-    --bg-success-color: #1ea71e;
+    --bg-primary-color: #0b0d12;
+    --bg-secondary-color: #151820;
+    --bg-active-color: #8b7cf6;
+    --bg-danger-color: #252936;
+    --bg-success-color: #8b7cf6;
 
     /* Text colors */
-    --text-primary-color: #ededed;
-    --text-secondary-color: #c8c8c8;
-    --text-tertiary-color: #969696;
-    --text-active-color: #181818;
+    --text-primary-color: #f7f7fb;
+    --text-secondary-color: #b6bac8;
+    --text-tertiary-color: #7d8292;
+    --text-active-color: #ffffff;
     
     /* Paddings */
     --padding-sm: 0.5rem;
@@ -41,9 +41,9 @@
     --font-size-2xl: 1.5rem;
 
     /* Border radius */
-    --border-radius-sm: 0.2rem;
-    --border-radius-md: 0.25rem;
-    --border-radius-lg: 0.3rem;
-    --border-radius-xl: 0.4rem;
-    --border-radius-2xl: 0.5rem;
+    --border-radius-sm: 0.5rem;
+    --border-radius-md: 0.75rem;
+    --border-radius-lg: 1rem;
+    --border-radius-xl: 1.25rem;
+    --border-radius-2xl: 1.5rem;
 }
